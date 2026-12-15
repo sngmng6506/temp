@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build --no-bundle",
-    "test": "cargo test --manifest-path src-tauri/Cargo.toml"
+    "test": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "icons": "tauri icon app-icon.svg",
+    "predev": "npm run icons",
+    "prebuild": "npm run icons",
+    "pretest": "npm run icons"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"

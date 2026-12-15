@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temp LLM</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<details id="settings" open><summary>API 설정</summary>
+<form id="register">
+<label>Base URL<input id="base" type="url" value="https://openrouter.ai/api/v1" required></label>
+<label>Model ID<input id="model" required placeholder="모델 ID"></label>
+<label>API Key<input id="key" type="password" autocomplete="off" required></label>
+<button type="submit">등록</button><small id="config-status" role="status"></small>
+</form></details>
+<form id="query">
+<label for="question">질문</label><textarea id="question" rows="4" required placeholder="질문을 입력하세요."></textarea>
+<button id="send" disabled>보내기</button>
+</form>
+<section><strong>답변</strong><small id="status" role="status"></small><pre id="answer" tabindex="0"></pre></section>
+<script src="app.js"></script>
+</body></html>

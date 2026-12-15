@@ -1,0 +1,10 @@
+{
+  "identifier": "main-local",
+  "description": "Local application window",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}

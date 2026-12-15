@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self';">
+<title>Temp LLM</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="handle" hidden title="Temp LLM 열기" aria-label="Temp LLM 열기">AI</button>
+<main id="panel">
+<header><button id="collapse" title="접기" aria-label="접기">›</button><strong>Temp LLM</strong><span class="spacer"></span><button id="minimize" title="최소화" aria-label="최소화">−</button><button id="close" title="종료" aria-label="종료">×</button></header>
+<details id="settings" open><summary>API 설정</summary>
+<label>API Base URL<input id="base" type="url" value="https://openrouter.ai/api/v1" placeholder="https://api.example.com/v1"></label>
+<label>Model ID<input id="model" placeholder="공급자의 모델 ID"></label>
+<label>API Key<input id="key" type="password" autocomplete="off" placeholder="현재 실행 중에만 유지"></label>
+</details>
+<form id="form"><label for="question">질문</label><textarea id="question" rows="4" placeholder="문제를 입력하거나 붙여넣으세요."></textarea><button id="send" type="submit">보내기</button></form>
+<section class="result"><div class="result-head"><strong>답변</strong><button id="copy" disabled>복사</button></div><p id="status" role="status"></p><pre id="answer" tabindex="0"></pre></section>
+</main><script src="renderer.js"></script>
+</body></html>

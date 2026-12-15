@@ -1,32 +1,33 @@
 # Temp LLM
 
-화면 오른쪽 가장자리의 작은 AI 버튼으로 열고 접는 Electron 질문·답변 위젯입니다. 일반 데스크톱 앱이며 별도 서버가 필요 없습니다.
+Tauri 2 + Rust + Vanilla JavaScript 기반의 간단한 질문·답변 데스크톱 앱입니다.
 
-## 실행
+## Windows 실행
 
-Node.js 및 npm 설치 후 PowerShell에서:
+사전 설치: Node.js, Rust stable (MSVC), Visual Studio Build Tools의 C++ 데스크톱 개발 워크로드, Microsoft Edge WebView2 Runtime.
+[Tauri 사전 요구사항](https://v2.tauri.app/start/prerequisites/)
 
 ```powershell
 git clone https://github.com/sngmng6506/temp.git
-cd temp
+cd temp\tauri-app
 npm install
-npm start
+npm run dev
 ```
 
-API 설정에서 HTTPS Base URL, Model ID, API Key를 입력한 후 질문을 보내세요.
-OpenRouter 기본 주소는 `https://openrouter.ai/api/v1`, OpenAI 호환 엔드포인트의 예시는 `https://api.openai.com/v1`입니다. 공급자가 지원하는 모델 ID를 직접 입력합니다.
+API 설정에서 Base URL, Model ID, API Key를 입력하고 등록한 뒤 질문을 전송합니다.
+OpenRouter: `https://openrouter.ai/api/v1`, OpenAI: `https://api.openai.com/v1` (Chat Completions 호환 모델).
+등록은 입력 검증이며 실제 인증 여부는 첫 요청으로 확인됩니다. 키와 모델 설정은 현재 실행 중에만 Rust 메모리에 유지되고 디스크에는 기록하지 않습니다.
+질문은 독립적인 요청이며 선택한 API 공급자에게 전달됩니다. 신뢰할 수 있는 HTTPS 주소만 사용하세요.
+창의 기본 최소화 버튼으로 작업표시줄에 접고 복원할 수 있습니다.
 
-- AI 버튼에 마우스를 올리거나 클릭하면 열립니다. 접기 버튼 또는 다른 창에 포커스를 주면 접힙니다.
-- Ctrl+Enter로 전송, 복사 버튼으로 답변 복사, 최소화 및 종료 버튼을 지원합니다.
-- 질문은 독립 요청으로 전송됩니다. 대화 기록이나 API Key는 디스크에 저장하지 않습니다.
-- 질문과 키는 지정한 API 공급자에게 전송됩니다. 신뢰하는 HTTPS 주소만 사용하세요.
-- 일반 창이며 캡처 차단 또는 모니터링 우회 기능은 없습니다.
-
-## 테스트 및 Windows 설치 파일
+## 테스트 및 실행 파일
 
 ```powershell
 npm test
-npm run build:win
+npm run build
 ```
 
-빌드 결과는 `dist/`에 생성됩니다. Windows GUI 및 실제 API 호출은 사용자 환경에서 확인해야 합니다.
+Windows 빌드 결과: `tauri-app/src-tauri/target/release/temp-llm.exe`.
+아이콘은 npm 스크립트에서 생성됩니다. Windows GUI 빌드 및 실 API 요청은 아직 검증하지 않았습니다.
+
+기존 Electron 코드는 루트에 보존되어 있으며 Tauri 버전은 `tauri-app/`에 있습니다.
